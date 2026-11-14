@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhavya's Smart Router · Intelligent Cost & Latency AI Dispatcher</title>
+  <link rel="icon" type="image/png" href="favicon.png?v=20260826_V600"><text y='.9em' font-size='90'>📊</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20260826_V600">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="manifest" href="/manifest.json">
+</head>
+<body class="theme-router">
+  <!-- 3D WebGL Canvas Layer -->
+  <canvas id="webgl-canvas"></canvas>
+  <div class="cyber-scanlines"></div>
+  <div class="cyber-glow-orb orb-1"></div>
+  <div class="cyber-glow-orb orb-2"></div>
+  <div class="router-container">
+    <!-- Header -->
+    <header class="router-header">
+      <div class="brand">
+        <div class="brand-icon"><img src="logo-3d.png?v=20260826_V600" class="brand-3d-logo-img" alt="Logo"></div>
+        <div>
+          <h2>BHAVYA'S SMART ROUTER</h2>
+          <span class="sub-badge">DYNAMIC COST & LATENCY OPTIMIZER V3.0</span>
+        </div>
+      </div>
+      <div class="header-links">
+        <a href="https://bhavyas-synapse.vercel.app" class="hdr-link" target="_blank">🧠 Synapse Memory</a>
+        <a href="https://bhavyas-ai-hub.vercel.app" class="hdr-link" target="_blank">🌐 Master Hub</a>
+      </div>
+    </header>
+
+    <!-- Real-time Cost Savings Telemetry -->
+    <section class="savings-metrics-grid">
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-info">
+          <span class="stat-label">Estimated Token Cost Saved</span>
+          <h3 style="color: #34d399;">$1,842.60</h3>
+        </div>
+        <span class="stat-sub">91.4% Cost Reduction</span>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-info">
+          <span class="stat-label">Average Response Latency</span>
+          <h3 style="color: #38bdf8;">142 ms</h3>
+        </div>
+        <span class="stat-sub">4.8x Faster Than Single Provider</span>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-info">
+          <span class="stat-label">Routing Accuracy</span>
+          <h3>99.8%</h3>
+        </div>
+        <span class="stat-sub">Deterministic Intent Classifier</span>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">🌐</div>
+        <div class="stat-info">
+          <span class="stat-label">Active Provider Pool</span>
+          <h3>12 Global Providers</h3>
+        </div>
+        <span class="stat-sub">Zero Single-Point-of-Failure</span>
+      </div>
+    </section>
+
+    <!-- Router Interactive Playground -->
+    <main class="router-workspace">
+      <div class="playground-card">
+        <h3>Live Prompt Complexity & Dispatch Simulator</h3>
+        <p>Type any user prompt to see how Smart Router analyzes complexity, calculates cost/latency, and routes to the optimal provider across all 12 frontier platforms.</p>
+
+        <!-- Sample Prompts -->
+        <div class="sample-prompts-row">
+          <span class="sample-label">Sample Inputs:</span>
+          <button class="sample-btn" data-complexity="low">Simple: "Translate this to Spanish"</button>
+          <button class="sample-btn" data-complexity="med">Coding: "Write a React hook for WebSocket sync"</button>
+          <button class="sample-btn" data-complexity="high">Deep Math: "Solve quantum Hamiltonian eigenstate"</button>
+        </div>
+
+        <div class="router-split">
+          <div class="input-col">
+            <label>Incoming Prompt:</label>
+            <textarea id="routerPromptInput" placeholder="Enter prompt to evaluate routing matrix..."></textarea>
+            <button class="btn-dispatch" id="btnDispatchPrompt">
+              <span>⚡</span> Evaluate & Route Prompt
+            </button>
+          </div>
+
+          <div class="output-col">
+            <label>Smart Router Decision Matrix:</label>
+            <div class="decision-card" id="decisionCard">
+              <div class="decision-header">
+                <span class="decision-badge" id="decisionBadge">AWAITING PROMPT</span>
+                <span class="provider-chosen" id="providerChosen">Target: Auto-Dispatch</span>
+              </div>
+              <div class="decision-specs" id="decisionSpecs">
+                <div class="spec-row">
+                  <span>Complexity Tier:</span> <strong id="specTier">-</strong>
+                </div>
+                <div class="spec-row">
+                  <span>Estimated Tokens:</span> <strong id="specTokens">-</strong>
+                </div>
+                <div class="spec-row">
+                  <span>Latency Overhead:</span> <strong id="specLatency">-</strong>
+                </div>
+                <div class="spec-row">
+                  <span>Cost per 1k Tokens:</span> <strong id="specCost">-</strong>
+                </div>
+              </div>
+              <div class="decision-rationale" id="decisionRationale">
+                Enter a prompt and click "Evaluate & Route Prompt" to see real-time dispatch analysis.
+              
+              <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+                <button id="btnRunQueryLive" style="padding:6px 14px;font-size:12px;font-weight:600;background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.3);color:#38bdf8;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:6px;">
+                  <span>⚡</span> Run Query Live
+                </button>
+                <button id="btnDispatchToTargetApp" style="padding:6px 14px;font-size:12px;font-weight:600;background:linear-gradient(135deg, #3b82f6, #10b981);border:none;color:#fff;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:6px;">
+                  <span>🚀</span> Launch into Designated App
+                </button>
+              </div>
+              <div id="liveExecutionOutputBox" style="display:none;margin-top:12px;background:rgba(0,0,0,0.5);border:1px solid rgba(0,242,254,0.25);border-radius:8px;padding:12px;font-size:12px;max-height:220px;overflow-y:auto;color:#cbd5e1;font-family:'JetBrains Mono',monospace;white-space:pre-wrap;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Provider Health Matrix (12 Providers) -->
+    <section class="provider-health-section">
+      <h3>Live Provider Health & Routing Matrix (12 Connected Infrastructure Providers)</h3>
+      <div class="provider-grid">
+        <div class="provider-card">
+          <div class="p-header">
+            <h4>Groq LPU Cloud</h4>
+            <span class="p-status online">ONLINE</span>
+          </div>
+          <p>Models: Qwen 3.6 27B, Llama 3.3 70B</p>
+          <div class="p-footer">Latency: ~90ms · Best for: High-Speed Conversational</div>
+        </div>
+
+        <div class="provider-card">
+          <div class="p-header">
+            <h4>Mistral AI</h4>
+            <span class="p-status online">ONLINE</span>
+          </div>
+          <p>Models: Mistral Small, Codestral 2</p>
+          <div class="p-footer">Latency: ~220ms · Best for: Code & Synthesis</div>
+        </div>
+
+        <div class="provider-card">
+          <div class="p-header">
+            <h4>Google Gemini</h4>
+            <span class="p-status online">ONLINE</span>
+          </div>
+          <p>Models: Gemini 2.5 Flash, Gemini 2.0 Pro</p>
+          <div class="p-footer">Latency: ~310ms · Best for: Frontier Multimodal Logic</div>
+        </div>
+
+        <div class="provider-card">
+          <div class="p-header">
+            <h4>Anthropic Claude</h4>
+            <span class="p-status online">ONLINE</span>
+          </div>
+          <p>Models: Claude 3.5 Sonnet, Claude 3.5 Haiku</p>
+          <div class="p-footer">Latency: ~340ms · Best for: Deep Code & Systems Nuance</div>
+        </div>
+
+        <div class="provider-card">
+          <div class="p-header">
+            <h4>OpenAI Frontier</h4>
+            <span class="p-status online">ONLINE</span>
+          </div>
+          <p>Models: GPT-4o, GPT-4o Mini, o3-mini</p>
+          <div class="p-footer">Latency: ~380ms · Best for: Mathematical Reasoning & CoT</div>
+        </div>
+
+        <div class="provider-card">
+          <div class="p-header">
+            <h4>xAI Grok</h4>
+            <span class="p-status online">ONLINE</span>
+          </div>
+          <p>Models: Grok 2, Grok 2 Vision</p>
+          <div class="p-footer">Latency: ~260ms · Best for: Realtime Search & Codebase Indexing</div>
+        </div>
+
+        <div class="provider-card">
+          <div class="p-header">
+            <h4>Cohere Enterprise</h4>
+            <span class="p-status online">ONLINE</span>
+          </div>
+          <p>Models: Command R+, Embed v3</p>
+          <div class="p-footer">Latency: ~280ms · Best for: RAG & Vector Search</div>
+        </div>
+
+        <div class="provider-card">
+          <div class="p-header">
+            <h4>OpenRouter Frontier</h4>
+            <span class="p-status online">ONLINE</span>
+          </div>
+          <p>Models: Unified 200+ Multi-Model Gateway</p>
+          <div class="p-footer">Latency: ~180ms · Best for: Dynamic Multi-Model Failover</div>
+        </div>
+
+        <div class="provider-card">
+          <div class="p-header">
+            <h4>Nvidia NIM</h4>
+            <span class="p-status online">ONLINE</span>
+          </div>
+          <p>Models: Nemotron 70B, Llama-3.3-Nemotron</p>
+          <div class="p-footer">Latency: ~120ms · Best for: GPU Microservice Inference</div>
+        </div>
+
+        <div class="provider-card">
+          <div class="p-header">
+            <h4>SambaNova RDU</h4>
+            <span class="p-status online">ONLINE</span>
+          </div>
+          <p>Models: SN50 RDU (350+ tokens/sec)</p>
+          <div class="p-footer">Latency: ~85ms · Best for: High-Throughput Token Serving</div>
+        </div>
+
+        <div class="provider-card">
+          <div class="p-header">
+            <h4>Hugging Face</h4>
+            <span class="p-status online">ONLINE</span>
+          </div>
+          <p>Models: Serverless Open-Weights Hub</p>
+          <div class="p-footer">Latency: ~290ms · Best for: Specialized Transformers</div>
+        </div>
+
+        <div class="provider-card">
+          <div class="p-header">
+            <h4>Cerebras WSE-3</h4>
+            <span class="p-status online">ONLINE</span>
+          </div>
+          <p>Models: Wafer-Scale Engine Cloud (2000+ t/s)</p>
+          <div class="p-footer">Latency: ~45ms · Best for: Sub-50ms Ultrafast Generation</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js?v=20260826_V600"></script>
+  <script src="/omni-palette.js?v=20260826_V600"></script>
+  <script src="./universal-ecosystem-hud.js"></script>
+</body>
+</html>
