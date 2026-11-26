@@ -1,19 +1,98 @@
 /**
  * ══════════════════════════════════════════════════════════════════
  * APPLICATION: Bhavya's Smart Router (app.js)
- * SUBSYSTEM: Dynamic AI Model Dispatcher & Token Cost Optimizer
- * 
- * CORE CAPABILITIES:
- * 1. Semantic Complexity Analysis: Analyzes prompt entropy, mathematical
- *    density, coding directives, and token size to classify task tier.
- * 2. Intelligent Provider Routing: Routes low-complexity queries to ultra-fast
- *    Groq LPUs (sub-100ms, zero cost), intermediate tasks to balanced models,
- *    and dense mathematical/architectural problems to Frontier reasoning engines
- *    (Gemini 2.5 Pro / Claude Sonnet / OpenAI o1).
- * 3. Real-Time Latency & Cost Optimization: Reduces API expenditures by up to
- *    85% while guaranteeing the lowest latency budget per query.
+ * ARCHITECTURE: Bhavya's Multi-Agent Ecosystem Standard
+ *
+ * 📋 MASTER TABLE OF CONTENTS:
+ * 📍 [SECTION 1] - DOM ELEMENT BINDINGS & ROUTER METRICS STATE
+ *    👉 Model leaderboard, routing criteria toggles, cost/speed meters
+ *
+ * 📍 [SECTION 2] - QUERY INTENT CLASSIFIER & COMPLEXITY SCORER
+ *    👉 Analyzes query length, coding keywords, math syntax, and reasoning depth
+ *
+ * 📍 [SECTION 3] - GLOBAL ECOSYSTEM KEY BRIDGE & PROVIDER CATALOG
+ *    👉 Universal key resolver for 14 AI providers across speed & intelligence
+ *
+ * 📍 [SECTION 4] - COST & LATENCY ARBITRAGE DISPATCH ENGINE
+ *    👉 Automatically selects fastest or cheapest model capable of the task
+ *
+ * 📍 [SECTION 5] - RESPONSE STREAMING & ROUTING AUDIT LOGS
+ *    👉 Streams chosen model response with routing telemetry and cost saved
+ *
+ * 📍 [SECTION 6] - UI EVENT LISTENERS, SHORTCUTS & ROUTER CONTROLS
+ *    👉 Ctrl+Enter test prompt, Esc abort, routing policy toggles, and draft save
+ *
  * ══════════════════════════════════════════════════════════════════
  */
+
+
+// ══════════════════════════════════════════════════════════════════
+// UNIVERSAL ECOSYSTEM KEY BRIDGE (Pillar 1: Single Source of Truth)
+// Resolves API keys across all 24 apps seamlessly from localStorage
+// ══════════════════════════════════════════════════════════════════
+function getGlobalApiKey(provider) {
+  if (!provider) return '';
+  const p = provider.toLowerCase().trim();
+  const direct = localStorage.getItem('bhavya_global_' + p + '_key');
+  if (direct) return direct;
+  if (p === 'gemini' || p === 'google') {
+    return localStorage.getItem('bhavya_ai_gemini_key') || localStorage.getItem('bhavya_gemini_key') || localStorage.getItem('tutor_gemini_key') || '';
+  }
+  if (p === 'groq') {
+    return localStorage.getItem('bhavya_ai_groq_key') || localStorage.getItem('bhavya_groq_key') || localStorage.getItem('tutor_groq_key') || '';
+  }
+  if (p === 'openrouter') {
+    return localStorage.getItem('bhavya_ai_openrouter_key') || localStorage.getItem('bhavya_openrouter_key') || localStorage.getItem('tutor_openrouter_key') || '';
+  }
+  if (p === 'openai') {
+    return localStorage.getItem('bhavya_ai_openai_key') || localStorage.getItem('bhavya_openai_key') || localStorage.getItem('tutor_openai_key') || '';
+  }
+  if (p === 'anthropic') {
+    return localStorage.getItem('bhavya_ai_anthropic_key') || localStorage.getItem('tutor_anthropic_key') || '';
+  }
+  return localStorage.getItem('tutor_' + p + '_key') || '';
+}
+
+
+// ══════════════════════════════════════════════════════════════════
+// UNIVERSAL PRODUCTIVITY SHORTCUTS & SESSION PRESERVATION
+// Features: Ctrl+Enter (Execute), Esc (Stop/Dismiss), Draft Auto-Save
+// ══════════════════════════════════════════════════════════════════
+(function initEcosystemProductivity() {
+  if (typeof window === 'undefined') return;
+  window.addEventListener('DOMContentLoaded', () => {
+    // 1. Auto-Draft Restore & Persistence
+    const draftKey = 'bhavya_draft_smart_router';
+    const inputEl = document.getElementById('routerPromptInput') || document.querySelector('textarea, input[type="text"]');
+    if (inputEl) {
+      const savedDraft = localStorage.getItem(draftKey);
+      if (savedDraft && !inputEl.value) {
+        inputEl.value = savedDraft;
+      }
+      inputEl.addEventListener('input', () => {
+        localStorage.setItem(draftKey, inputEl.value);
+      });
+    }
+
+    // 2. Universal Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      // Ctrl+Enter or Cmd+Enter to execute primary action
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        const btn = document.getElementById('btnRoutePrompt') || document.querySelector('.btn-primary, button[type="submit"]');
+        if (btn && !btn.disabled) {
+          e.preventDefault();
+          btn.click();
+        }
+      }
+      // Escape to close active modals
+      if (e.key === 'Escape') {
+        const closeBtn = document.querySelector('.modal.active .close, .modal-close, [data-dismiss="modal"]');
+        if (closeBtn) closeBtn.click();
+      }
+    });
+  });
+})();
+
 
 document.addEventListener('DOMContentLoaded', () => {
   const routerPromptInput = document.getElementById('routerPromptInput');
