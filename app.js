@@ -44,12 +44,6 @@ function getGlobalApiKey(provider) {
   if (p === 'openrouter') {
     return localStorage.getItem('bhavya_ai_openrouter_key') || localStorage.getItem('bhavya_openrouter_key') || localStorage.getItem('tutor_openrouter_key') || '';
   }
-  if (p === 'openai') {
-    return localStorage.getItem('bhavya_ai_openai_key') || localStorage.getItem('bhavya_openai_key') || localStorage.getItem('tutor_openai_key') || '';
-  }
-  if (p === 'anthropic') {
-    return localStorage.getItem('bhavya_ai_anthropic_key') || localStorage.getItem('tutor_anthropic_key') || '';
-  }
   return localStorage.getItem('tutor_' + p + '_key') || '';
 }
 
@@ -130,9 +124,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const tokenEst = Math.max(12, Math.ceil(text.length / 3.8));
 
     let tier = 'LOW';
-    let targetProvider = 'Groq LPU (Qwen 3.6 27B)';
+    let targetProvider = 'Groq LPU (Qwen 3.8 27B)';
     let latency = '84 ms';
-    let cost = '$0.000 / 1k tokens';
+    let cost = '$0.0000 / 1k tokens (100% Free)';
     let rationale = '';
 
     // Complexity Analysis
@@ -148,9 +142,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (hasMath || text.length > 400) {
       tier = 'FRONTIER REASONING (TIER 1)';
-      targetProvider = 'Google Gemini 2.5 Pro / Claude Sonnet';
+      targetProvider = 'Google Gemini 2.5 Pro / Groq GPT OSS 120B';
       latency = '290 ms';
-      cost = '$0.0012 / 1k tokens';
+      cost = '$0.0000 / 1k tokens (Free Tier)';
       rationale = `Detected complex mathematical or high-entropy logic. Routed to Frontier Reasoning Model for deep chain-of-thought accuracy and step-by-step verification.`;
       decisionBadge.style.color = '#c084fc';
       decisionBadge.style.borderColor = 'rgba(192, 132, 252, 0.4)';
@@ -161,9 +155,9 @@ document.addEventListener('DOMContentLoaded', () => {
       };
     } else if (hasCode) {
       tier = 'ENGINEERING & CODE (TIER 2)';
-      targetProvider = 'Mistral Codestral / Qwen 3.6 Coder';
+      targetProvider = 'Mistral Codestral / Groq GPT OSS 120B';
       latency = '145 ms';
-      cost = '$0.0003 / 1k tokens';
+      cost = '$0.0000 / 1k tokens (Free Tier)';
       rationale = `Detected software architecture or coding task. Routed to specialized Code Intelligence model for optimal syntax completion, zero lint errors, and idiomatic patterns.`;
       decisionBadge.style.color = '#38bdf8';
       decisionBadge.style.borderColor = 'rgba(56, 189, 248, 0.4)';
@@ -174,9 +168,9 @@ document.addEventListener('DOMContentLoaded', () => {
       };
     } else if (isRAG) {
       tier = 'SEMANTIC RAG (TIER 2)';
-      targetProvider = 'Cohere Command R+ Enterprise';
+      targetProvider = 'Cohere Command R+';
       latency = '210 ms';
-      cost = '$0.0004 / 1k tokens';
+      cost = '$0.0000 / 1k tokens (Free Tier)';
       rationale = `Detected document cross-referencing and search intent. Routed to Cohere Command R+ for native grounded citations and factual reliability.`;
       decisionBadge.style.color = '#34d399';
       decisionBadge.style.borderColor = 'rgba(52, 211, 153, 0.4)';
@@ -187,7 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
       };
     } else {
       tier = 'ULTRA-FAST INFERENCE (TIER 3)';
-      targetProvider = 'Groq LPU (Qwen 3.6 27B / Llama 3.3)';
+      targetProvider = 'Groq LPU (Qwen 3.8 27B / GPT OSS 120B)';
       latency = '76 ms';
       cost = '$0.0000 / 1k tokens (Free LPU)';
       rationale = `Detected conversational, translation, or general query. Routed to Groq ultra-low-latency LPU cluster for sub-100ms response and 100% cost elimination.`;
@@ -354,7 +348,7 @@ window.addEventListener('DOMContentLoaded', () => {
       const provider = providerChosen ? providerChosen.innerText.toLowerCase() : '';
       const encoded = encodeURIComponent(text);
 
-      if (provider.includes('deepseek') || text.toLowerCase().includes('research') || text.length > 300) {
+      if (provider.includes('cohere') || text.toLowerCase().includes('research') || text.length > 300) {
         window.open(`https://bhavyas-deepsearch.vercel.app/#q=${encoded}`, '_blank');
       } else if (text.toLowerCase().includes('code') || text.toLowerCase().includes('function') || text.toLowerCase().includes('def ') || text.toLowerCase().includes('class ')) {
         window.open(`https://ai-coding-tutor.vercel.app/#code=${encoded}&lang=javascript`, '_blank');
